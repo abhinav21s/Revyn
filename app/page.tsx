@@ -39,6 +39,7 @@ export default function Landing() {
         <nav className="hidden sm:flex gap-9 text-sm text-slate-300">
           <a className="hover:text-white" href="#overview">Overview</a>
           <a className="hover:text-white" href="#workflow">How it works</a>
+          <a className="hover:text-white" href="#faq">FAQ</a>
         </nav>
         <Link href="/dashboard" className="flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm hover:bg-slate-800">
           Open dashboard <ArrowUpRight size={16}/>
@@ -99,6 +100,68 @@ export default function Landing() {
           ))}
         </div>
       </section>
+      <section className="border-y border-slate-800 bg-[#090e19]">
+        <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+          <div>
+            <h2 className="text-4xl font-semibold tracking-tight">When should a payment be retried?</h2>
+            <p className="mt-5 leading-7 text-slate-400">
+              A bank timeout may clear on its own. An expired card needs new details. Revyn uses the cause of each failure to choose the next step.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-800 bg-[#0f1523] px-6">
+            {[
+              ["Bank timeout", "Retry in an hour", "text-blue-400"],
+              ["Expired card", "Send payment link", "text-emerald-400"],
+              ["Revoked mandate", "Stop recovery", "text-amber-400"],
+            ].map(([cause,action,color])=>(
+              <div key={cause} className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 py-6 text-sm last:border-0">
+                {cause}
+                <span className={color}>{action}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-5xl px-6 py-24">
+        <h2 className="text-4xl font-semibold tracking-tight">Limits on every recovery</h2>
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
+          {[
+            ["3 retries", "Revyn stops once a payment reaches the retry limit."],
+            ["₹10 minimum", "Payments below ₹10 are excluded from recovery."],
+            ["Global pause", "Use the kill switch in Settings to halt automated recovery across all cases."],
+          ].map(([title,copy])=>(
+            <article key={title} className="border-t border-slate-800 pt-6">
+              <h3 className="text-2xl font-medium text-blue-400">{title}</h3>
+              <p className="mt-3 leading-7 text-slate-400">{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="faq" className="mx-auto max-w-5xl px-6 pb-24">
+        <h2 className="mb-8 text-4xl font-semibold tracking-tight">Frequently asked questions</h2>
+        {[
+          ["Does AI decide when to retry a payment?", "AI helps diagnose the failure. Fixed policy rules check the cause, payment amount and previous attempts before allowing a recovery action."],
+          ["What happens if a customer cancels a mandate?", "Revyn stops recovery for revoked or expired mandates. The customer would need to authorize a new mandate for future automatic payments."],
+          ["Where can I review a specific payment?", "Open Recoveries and select the case to see its diagnosis and status. The Audit Trail records the actions taken."],
+          ["Are the figures on this page live?", "The chart illustrates a sample week. Open the dashboard to see metrics for your cases."],
+        ].map(([question,answer])=>(
+          <details key={question} className="group border-t border-slate-800 last:border-b">
+            <summary className="flex cursor-pointer items-center justify-between gap-5 py-6 text-lg font-medium">
+              {question}<span aria-hidden="true" className="text-2xl text-blue-400 group-open:rotate-45">+</span>
+            </summary>
+            <p className="max-w-2xl pb-6 leading-7 text-slate-400">{answer}</p>
+          </details>
+        ))}
+      </section>
+      <footer className="relative overflow-hidden border-t border-slate-800 bg-[radial-gradient(ellipse_at_bottom,#092967,transparent_75%)] text-center">
+        <Wave/>
+        <div className="relative px-6 py-28">
+          <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Review your failed payments</h2>
+          <Link href="/dashboard" className="mt-8 inline-flex items-center gap-3 rounded-lg bg-[#0075ed] px-5 py-3.5 text-sm font-medium hover:bg-blue-600">
+            Open dashboard <ArrowRight size={17}/>
+          </Link>
+        </div>
+      </footer>
     </main>
   );
 }
