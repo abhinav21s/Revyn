@@ -38,7 +38,7 @@ export function Header() {
   };
 
   const navLinks = [
-    { name: "Dashboard", href: "/" },
+    { name: "Dashboard", href: "/dashboard" },
     { name: "Recoveries", href: "/recoveries" },
     { name: "Audit Trail", href: "/audit" },
     { name: "Settings & Safety", href: "/settings" },

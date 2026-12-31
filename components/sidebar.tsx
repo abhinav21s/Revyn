@@ -16,7 +16,7 @@ import {
 import { emitToast } from "@/lib/toast";
 
 const NAV_ITEMS = [
-  { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Recoveries", href: "/recoveries", icon: RefreshCw },
   { name: "Audit Trail", href: "/audit", icon: ClipboardList },
   { name: "Settings & Safety", href: "/settings", icon: Settings },

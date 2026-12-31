@@ -153,7 +153,7 @@ function PaymentGatewayContent() {
         {/* Navigation Breadcrumb */}
         <div className="flex items-center justify-between">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => router.push("/dashboard")}
             className="flex items-center gap-1.5 text-[12px] font-medium text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -225,7 +225,7 @@ function PaymentGatewayContent() {
               </div>
 
               <button
-                onClick={() => router.push("/")}
+                onClick={() => router.push("/dashboard")}
                 className="w-full py-3.5 rounded-xl bg-[#0084FF] hover:bg-[#0070DB] text-white text-[14px] font-bold transition-all shadow-[0_0_24px_rgba(0,132,255,0.4)] cursor-pointer"
               >
                 Return to Operations Console
